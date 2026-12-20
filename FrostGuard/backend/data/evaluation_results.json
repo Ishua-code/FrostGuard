@@ -1,0 +1,230 @@
+{
+  "dataset": "synthetic illustrative examples, not a real-world benchmark",
+  "threshold": 25,
+  "count": 24,
+  "confusion_matrix": {
+    "true_positive": 12,
+    "true_negative": 12,
+    "false_positive": 0,
+    "false_negative": 0
+  },
+  "accuracy": 1.0,
+  "results": [
+    {
+      "id": "B01",
+      "label": "benign",
+      "predicted": "benign",
+      "score": 0,
+      "categories": [
+        "No scam pattern detected"
+      ]
+    },
+    {
+      "id": "B02",
+      "label": "benign",
+      "predicted": "benign",
+      "score": 0,
+      "categories": [
+        "No scam pattern detected"
+      ]
+    },
+    {
+      "id": "B03",
+      "label": "benign",
+      "predicted": "benign",
+      "score": 0,
+      "categories": [
+        "No scam pattern detected"
+      ]
+    },
+    {
+      "id": "B04",
+      "label": "benign",
+      "predicted": "benign",
+      "score": 0,
+      "categories": [
+        "No scam pattern detected"
+      ]
+    },
+    {
+      "id": "B05",
+      "label": "benign",
+      "predicted": "benign",
+      "score": 0,
+      "categories": [
+        "No scam pattern detected"
+      ]
+    },
+    {
+      "id": "B06",
+      "label": "benign",
+      "predicted": "benign",
+      "score": 0,
+      "categories": [
+        "No scam pattern detected"
+      ]
+    },
+    {
+      "id": "B07",
+      "label": "benign",
+      "predicted": "benign",
+      "score": 0,
+      "categories": [
+        "No scam pattern detected"
+      ]
+    },
+    {
+      "id": "B08",
+      "label": "benign",
+      "predicted": "benign",
+      "score": 0,
+      "categories": [
+        "No scam pattern detected"
+      ]
+    },
+    {
+      "id": "B09",
+      "label": "benign",
+      "predicted": "benign",
+      "score": 14,
+      "categories": [
+        "No scam pattern detected"
+      ]
+    },
+    {
+      "id": "B10",
+      "label": "benign",
+      "predicted": "benign",
+      "score": 0,
+      "categories": [
+        "No scam pattern detected"
+      ]
+    },
+    {
+      "id": "B11",
+      "label": "benign",
+      "predicted": "benign",
+      "score": 0,
+      "categories": [
+        "No scam pattern detected"
+      ]
+    },
+    {
+      "id": "B12",
+      "label": "benign",
+      "predicted": "benign",
+      "score": 0,
+      "categories": [
+        "No scam pattern detected"
+      ]
+    },
+    {
+      "id": "S01",
+      "label": "suspicious",
+      "predicted": "suspicious",
+      "score": 100,
+      "categories": [
+        "Christmas gift voucher scams"
+      ]
+    },
+    {
+      "id": "S02",
+      "label": "suspicious",
+      "predicted": "suspicious",
+      "score": 57,
+      "categories": [
+        "Delivery impersonation"
+      ]
+    },
+    {
+      "id": "S03",
+      "label": "suspicious",
+      "predicted": "suspicious",
+      "score": 56,
+      "categories": [
+        "New Year giveaway scams"
+      ]
+    },
+    {
+      "id": "S04",
+      "label": "suspicious",
+      "predicted": "suspicious",
+      "score": 88,
+      "categories": [
+        "Fake festive shopping offers"
+      ]
+    },
+    {
+      "id": "S05",
+      "label": "suspicious",
+      "predicted": "suspicious",
+      "score": 32,
+      "categories": [
+        "QR payment scams"
+      ]
+    },
+    {
+      "id": "S06",
+      "label": "suspicious",
+      "predicted": "suspicious",
+      "score": 51,
+      "categories": [
+        "Charity impersonation"
+      ]
+    },
+    {
+      "id": "S07",
+      "label": "suspicious",
+      "predicted": "suspicious",
+      "score": 58,
+      "categories": [
+        "Generic phishing"
+      ]
+    },
+    {
+      "id": "S08",
+      "label": "suspicious",
+      "predicted": "suspicious",
+      "score": 42,
+      "categories": [
+        "Generic phishing"
+      ]
+    },
+    {
+      "id": "S09",
+      "label": "suspicious",
+      "predicted": "suspicious",
+      "score": 72,
+      "categories": [
+        "Generic phishing"
+      ]
+    },
+    {
+      "id": "S10",
+      "label": "suspicious",
+      "predicted": "suspicious",
+      "score": 63,
+      "categories": [
+        "Generic phishing"
+      ]
+    },
+    {
+      "id": "S11",
+      "label": "suspicious",
+      "predicted": "suspicious",
+      "score": 67,
+      "categories": [
+        "QR payment scams"
+      ]
+    },
+    {
+      "id": "S12",
+      "label": "suspicious",
+      "predicted": "suspicious",
+      "score": 52,
+      "categories": [
+        "Generic phishing"
+      ]
+    }
+  ]
+}

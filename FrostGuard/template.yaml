@@ -1,0 +1,177 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: FrostGuard festive threat intelligence - serverless API and privacy-preserving reports
+Parameters:
+  AllowedOrigin:
+    Type: String
+    Default: http://localhost:3000
+    Description: Exact frontend origin for direct API calls
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [x86_64]
+    CodeUri: backend/
+    Handler: app.lambda_handler
+    Timeout: 12
+    MemorySize: 256
+    Environment:
+      Variables:
+        FROSTGUARD_MODE: aws
+        CAMPAIGN_TABLE: !Ref CampaignTable
+        STATS_TABLE: !Ref StatsTable
+        ALLOWED_ORIGIN: !Ref AllowedOrigin
+Resources:
+  FrostApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: Prod
+      EndpointConfiguration: REGIONAL
+      Cors:
+        AllowOrigin: !Sub "'${AllowedOrigin}'"
+        AllowMethods: "'GET,POST,OPTIONS'"
+        AllowHeaders: "'Content-Type'"
+        MaxAge: "'300'"
+      MethodSettings:
+        - ResourcePath: '/*'
+          HttpMethod: '*'
+          ThrottlingRateLimit: 10
+          ThrottlingBurstLimit: 20
+          MetricsEnabled: true
+          DataTraceEnabled: false
+      GatewayResponses:
+        DEFAULT_4XX:
+          ResponseParameters:
+            Headers:
+              Access-Control-Allow-Origin: !Sub "'${AllowedOrigin}'"
+        DEFAULT_5XX:
+          ResponseParameters:
+            Headers:
+              Access-Control-Allow-Origin: !Sub "'${AllowedOrigin}'"
+  CampaignTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: fingerprint
+          AttributeType: S
+        - AttributeName: scope
+          AttributeType: S
+        - AttributeName: last_seen
+          AttributeType: S
+      KeySchema:
+        - AttributeName: fingerprint
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: RecentCampaigns
+          KeySchema:
+            - AttributeName: scope
+              KeyType: HASH
+            - AttributeName: last_seen
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      SSESpecification:
+        SSEEnabled: true
+  StatsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: key
+          AttributeType: S
+      KeySchema:
+        - AttributeName: key
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: true
+  AnalyzeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-analyze'
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:UpdateItem]
+              Resource: !GetAtt StatsTable.Arn
+      Events:
+        Analyze:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FrostApi
+            Path: /analyze
+            Method: post
+  ReportFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-report'
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:UpdateItem]
+              Resource:
+                - !GetAtt CampaignTable.Arn
+                - !GetAtt StatsTable.Arn
+            - Effect: Allow
+              Action: [dynamodb:GetItem]
+              Resource: !GetAtt CampaignTable.Arn
+      Events:
+        Report:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FrostApi
+            Path: /report
+            Method: post
+  ReadFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-read'
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:Scan]
+              Resource: !GetAtt StatsTable.Arn
+            - Effect: Allow
+              Action: [dynamodb:Query]
+              Resource: !Sub '${CampaignTable.Arn}/index/RecentCampaigns'
+      Events:
+        Campaigns:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FrostApi
+            Path: /campaigns
+            Method: get
+        Stats:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FrostApi
+            Path: /stats
+            Method: get
+        Health:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FrostApi
+            Path: /health
+            Method: get
+  AnalyzeLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AnalyzeFunction}'
+      RetentionInDays: 14
+  ReportLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${ReportFunction}'
+      RetentionInDays: 14
+  ReadLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${ReadFunction}'
+      RetentionInDays: 14
+Outputs:
+  ApiUrl:
+    Description: Deploy the frontend with this value as FROSTGUARD_API_URL
+    Value: !Sub 'https://${FrostApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod'
+  CampaignTableName:
+    Value: !Ref CampaignTable
+  StatsTableName:
+    Value: !Ref StatsTable

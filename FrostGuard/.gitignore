@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.sqlite3*
+.env
+.env.local
+frontend/.next/
+frontend/node_modules/
+frontend/tsconfig.tsbuildinfo
+.aws-sam/
+samconfig.toml
+*.zip
+.DS_Store
